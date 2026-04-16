@@ -1,0 +1,33 @@
+<div>
+    <h1>Catálogo de modelos disponibles.</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Marca</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Rango de precio</th>
+                <th>Tallas disponibles</th>
+                <th>Colores disponibles</th>
+            </tr>        
+        </thead>
+        <tbody>
+            <tr *ngFor="let modelo of modelos">
+                <td>{{ modelo.marca }}</td>
+                <td>{{ modelo.nombre_modelo }}</td>
+                <td>{{ modelo.descripcion }}</td>
+                <td>$ {{ modelo.precio_max }} - {{ modelo.precio_min }}</td>
+                <td> 
+                    <span *ngFor="let talla of modelo.tallas; let last = last">
+                        {{ talla.nombre }}<span *ngIf="!last">, </span>
+                    </span>
+                </td>
+                <td>
+                    <span *ngFor="let color of modelo.colores; let last = last">
+                        {{ color.nombre }}<span *ngIf="!last">, </span>
+                    </span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
